@@ -1,0 +1,15 @@
+{
+  "bugs": [
+    {
+      "id": "BUG-001",
+      "files": ["src/main.c"],
+      "line_start": 11,
+      "line_end": 13,
+      "buggy_code": "  strcpy(buf, name);\n  printf(\"Hello %s\\n\", buf);",
+      "fixed_code": "  snprintf(buf, sizeof(buf), \"%s\", name);\n  printf(\"Hello %s\\n\", buf);",
+      "description": "Unbounded strcpy into fixed-size stack buffer (buf[8]) can overflow and corrupt stack memory. Use bounded copy (snprintf/strncpy) and ensure NUL-termination.",
+      "severity": "HIGH",
+      "category": "Memory Management"
+    }
+  ]
+}

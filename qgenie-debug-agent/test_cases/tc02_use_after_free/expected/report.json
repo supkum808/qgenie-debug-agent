@@ -1,0 +1,15 @@
+{
+  "bugs": [
+    {
+      "id": "BUG-001",
+      "files": ["src/main.c"],
+      "line_start": 13,
+      "line_end": 16,
+      "buggy_code": "  free(msg);\n  // BUG: msg is freed; returning it is UAF\n  return msg;",
+      "fixed_code": "  // caller owns msg\n  return msg;",
+      "description": "Function frees heap buffer then returns the freed pointer. Any subsequent use is use-after-free and free(m) in main becomes a double-free. Remove the premature free (or return a copy) and define clear ownership.",
+      "severity": "HIGH",
+      "category": "Memory Management"
+    }
+  ]
+}
